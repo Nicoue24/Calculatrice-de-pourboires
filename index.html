@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculatrice de Pourboires</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#f5f5f5] font-sans text-[#1a1a1a] min-h-screen flex items-center justify-center p-4">
+    <div id="app" role="main" class="w-full max-w-md bg-white rounded-[24px] shadow-sm p-8 space-y-8">
+      <header class="text-center">
+        <h1 class="text-2xl font-semibold tracking-tight">Calculatrice de Pourboires</h1>
+        <p class="text-sm text-[#9e9e9e] mt-1">Partagez l'addition en toute simplicité</p>
+      </header>
+
+      <div class="space-y-6">
+        <!-- Input Section: Bill Amount -->
+        <div class="space-y-2">
+          <label for="billAmount" id="labelBill" class="text-xs font-semibold uppercase tracking-wider text-[#9e9e9e]">Addition Totale (CFA)</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#1a1a1a] font-medium text-lg" aria-hidden="true">CFA</span>
+            <input type="number" id="billAmount" placeholder="0" step="1" min="0" aria-labelledby="labelBill"
+              class="w-full pl-14 pr-4 py-4 bg-[#f9f9f9] border-none rounded-xl text-xl font-medium focus:ring-2 focus:ring-[#1a1a1a] focus:bg-white transition-all outline-none">
+          </div>
+        </div>
+
+        <!-- Tip Selector -->
+        <div class="space-y-2" role="group" aria-labelledby="tipLabel">
+          <label id="tipLabel" class="text-xs font-semibold uppercase tracking-wider text-[#9e9e9e]">Pourcentage de Pourboire</label>
+          <div class="grid grid-cols-3 gap-2" id="tipButtons">
+            <button data-tip="5" aria-pressed="false" class="tip-btn py-3 bg-[#f9f9f9] rounded-xl font-medium hover:bg-[#eee] transition-colors">5%</button>
+            <button data-tip="10" aria-pressed="false" class="tip-btn py-3 bg-[#f9f9f9] rounded-xl font-medium hover:bg-[#eee] transition-colors">10%</button>
+            <button data-tip="15" aria-pressed="false" class="tip-btn py-3 bg-[#f9f9f9] rounded-xl font-medium hover:bg-[#eee] transition-colors">15%</button>
+            <button data-tip="18" aria-pressed="false" class="tip-btn py-3 bg-[#f9f9f9] rounded-xl font-medium hover:bg-[#eee] transition-colors">18%</button>
+            <button data-tip="20" aria-pressed="false" class="tip-btn py-3 bg-[#f9f9f9] rounded-xl font-medium hover:bg-[#eee] transition-colors">20%</button>
+            <input type="number" id="customTip" placeholder="Autre" min="0" aria-label="Pourcentage personnalisé"
+              class="tip-input py-3 px-2 bg-[#f9f9f9] border-none rounded-xl text-center font-medium focus:ring-2 focus:ring-[#1a1a1a] focus:bg-white outline-none">
+          </div>
+        </div>
+
+        <!-- Number of People -->
+        <div class="space-y-2">
+          <label for="numPeople" id="labelPeople" class="text-xs font-semibold uppercase tracking-wider text-[#9e9e9e]">Nombre de Personnes</label>
+          <div class="relative">
+            <input type="number" id="numPeople" placeholder="1" min="1" step="1" value="1" aria-labelledby="labelPeople"
+              class="w-full px-4 py-4 bg-[#f9f9f9] border-none rounded-xl text-xl font-medium focus:ring-2 focus:ring-[#1a1a1a] focus:bg-white transition-all outline-none">
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Display -->
+      <div class="bg-[#1a1a1a] text-white rounded-2xl p-6 space-y-6" aria-live="polite">
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-sm font-medium">Pourboire</p>
+            <p class="text-[10px] text-gray-400 uppercase tracking-wide">Par personne</p>
+          </div>
+          <div class="text-3xl font-light tracking-tight">
+            <span id="tipPerPerson">0</span><span class="text-xs ml-1 text-gray-400 capitalize" aria-hidden="true">CFA</span>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-sm font-medium">Total</p>
+            <p class="text-[10px] text-gray-400 uppercase tracking-wide">Par personne</p>
+          </div>
+          <div class="text-3xl font-light tracking-tight">
+            <span id="totalPerPerson">0</span><span class="text-xs ml-1 text-gray-400 capitalize" aria-hidden="true">CFA</span>
+          </div>
+        </div>
+
+        <button id="resetBtn" class="w-full py-4 bg-white text-[#1a1a1a] font-semibold rounded-xl hover:bg-[#e5e5e5] active:scale-95 transition-all text-sm uppercase tracking-widest">Réinitialiser</button>
+      </div>
+
+      <!-- Error message -->
+      <p id="errorMsg" role="alert" class="hidden text-red-500 text-xs text-center font-medium animate-pulse"></p>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none transition-opacity duration-200">
+      <div class="bg-white rounded-2xl p-6 w-full max-w-sm shadow-xl transform scale-95 transition-transform duration-200" id="modalContent">
+        <h2 id="modalTitle" class="text-lg font-semibold text-[#1a1a1a]">Réinitialiser ?</h2>
+        <p id="modalDesc" class="text-sm text-[#9e9e9e] mt-2">Êtes-vous sûr de vouloir effacer toutes les données saisies ?</p>
+        <div class="flex gap-3 mt-6">
+          <button id="cancelReset" class="flex-1 py-3 bg-[#f9f9f9] text-[#1a1a1a] font-medium rounded-xl hover:bg-[#eee] transition-colors">Annuler</button>
+          <button id="confirmReset" class="flex-1 py-3 bg-[#1a1a1a] text-white font-medium rounded-xl hover:bg-[#333] transition-colors shadow-sm">Confirmer</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+

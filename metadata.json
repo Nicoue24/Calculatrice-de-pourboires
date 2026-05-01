@@ -1,0 +1,6 @@
+{
+  "name": "Calculatrice de Pourboires",
+  "description": "Une application élégante et simple pour calculer les pourboires et partager l'addition en temps réel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
